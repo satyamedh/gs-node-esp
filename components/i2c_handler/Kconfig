@@ -1,0 +1,67 @@
+menu "I2C Handler Component"
+
+config I2C_HANDLER_DEFAULT_PORT
+    int "I2C port number"
+    range 0 1
+    default 0
+    help
+        Default I2C controller port used by the I2C handler component.
+
+config I2C_HANDLER_SDA_GPIO
+    int "Default SDA GPIO"
+    range -1 48
+    default 6
+    help
+        Default SDA pin the handler will use unless overridden at runtime.
+
+config I2C_HANDLER_SCL_GPIO
+    int "Default SCL GPIO"
+    range -1 48
+    default 7
+    help
+        Default SCL pin the handler will use unless overridden at runtime.
+
+config I2C_HANDLER_CLK_SPEED_HZ
+    int "Default I2C clock speed (Hz)"
+    range 1000 1000000
+    default 400000
+    help
+        Default clock frequency that the I2C handler applies to the bus.
+
+config I2C_HANDLER_ENABLE_SDA_PULLUP
+    bool "Enable SDA internal pull-up by default"
+    default y
+
+config I2C_HANDLER_ENABLE_SCL_PULLUP
+    bool "Enable SCL internal pull-up by default"
+    default y
+
+config I2C_HANDLER_RX_BUFFER_SIZE
+    int "RX buffer size (bytes)"
+    range 0 1024
+    default 0
+    help
+        Size of the RX buffer passed to the legacy I2C driver install call. Set to 0 for master-only use.
+
+config I2C_HANDLER_TX_BUFFER_SIZE
+    int "TX buffer size (bytes)"
+    range 0 1024
+    default 0
+    help
+        Size of the TX buffer passed to the legacy I2C driver install call. Set to 0 for master-only use.
+
+config I2C_HANDLER_INTR_FLAGS
+    int "Interrupt allocation flags"
+    range 0 65535
+    default 0
+    help
+        Flags passed to i2c_driver_install for interrupt allocation. Leave as 0 for default behaviour.
+
+config I2C_HANDLER_DEFAULT_TIMEOUT_MS
+    int "Default bus acquire timeout (ms)"
+    range 0 60000
+    default 1000
+    help
+        Timeout used when components request ownership of the shared I2C bus. Set to 0 to wait forever.
+
+endmenu

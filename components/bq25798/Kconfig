@@ -1,0 +1,28 @@
+menu "BQ25798 Charger"
+
+config BQ25798_DEFAULT_FEED_MARGIN_MS
+    int "Watchdog feed margin (ms)"
+    range 0 60000
+    default 10000
+    help
+        Margin subtracted from the configured watchdog timeout when scheduling
+        the periodic keepalive task. Increase the margin to feed the watchdog
+        earlier if the system is busy.
+
+config BQ25798_WATCHDOG_TASK_STACK
+    int "Watchdog task stack size"
+    range 1024 4096
+    default 2048
+    help
+        Stack size, in bytes, allocated to the watchdog maintenance task.
+
+config BQ25798_WATCHDOG_TASK_PRIORITY
+    int "Watchdog task priority"
+    range 1 10
+    default 5
+    help
+        Priority assigned to the watchdog maintenance task. Increase the
+        priority if the system runs high-priority work that could starve the
+        watchdog feed routine.
+
+endmenu

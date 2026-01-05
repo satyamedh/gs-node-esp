@@ -1,0 +1,61 @@
+menu "Ground Station"
+
+config GS_NODE_ID
+    int "Local node ID"
+    range 1 65535
+    default 4097
+    help
+        Unique identifier for this node within the mesh. This value is used as the source node ID
+        for locally generated packets, including INSTALL acknowledgements.
+
+config GS_TEST_MODE_ENABLE
+    bool "Enable radio test mode"
+    default n
+    help
+        When enabled, the firmware starts a periodic radio test task that broadcasts sensor data
+        frames for signal-strength evaluation.
+
+config GS_TEST_MODE_TARGET_NODE_ID
+    int "Test mode target node ID"
+    depends on GS_TEST_MODE_ENABLE
+    range 1 65535
+    default 4097
+    help
+        Destination node that should acknowledge radio test packets. Make sure a responder with
+        this node ID is active so ACK frames can be observed.
+
+config GS_GPS_SYNC_ENABLE
+    bool "Enable daily GPS sync"
+    default y
+    help
+        Starts the GPS synchronisation task that periodically powers the GPS receiver, acquires
+        a fix, updates the RTC and, when necessary, rebroadcasts INSTALL packets.
+
+if GS_GPS_SYNC_ENABLE
+
+config GS_GPS_SYNC_INTERVAL_MINUTES
+    int "GPS sync interval (minutes)"
+    range 5 1440
+    default 1440
+    help
+        How frequently the GPS synchronisation task should run. The default value of 1440 minutes
+        keeps the daily cadence. Lower values speed up retries when operating indoors.
+
+config GS_GPS_SYNC_LOCK_TIMEOUT_SECONDS
+    int "GPS lock timeout (seconds)"
+    range 60 1800
+    default 300
+    help
+        Maximum duration the GPS task waits for a position fix or GNZDA timestamp each time it runs.
+        Increase this value when the receiver has a weak sky view; reduce it to conserve power.
+
+config GS_GPS_SYNC_POLL_INTERVAL_MS
+    int "GPS polling interval (ms)"
+    range 200 5000
+    default 1000
+    help
+        Delay between successive polls for updated GPS fix data while waiting for the lock timeout.
+
+endif
+
+endmenu
