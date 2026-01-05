@@ -28,6 +28,8 @@ The project follows the ESP-IDF component-based structure.
 *   **`main/`**: Entry point and application-level logic.
     *   `main.c`: System boot, logging, and task spawning.
     *   `app/`: High-level application modules (Peripheral init, Battery Monitor, Interrupt Dispatcher).
+        * `app_self_test`: Self-test hardware and build a sample packet stream.
+        * `test_mode`: Tests LoRa communication.
 *   **`components/`**: Reusable drivers and system modules.
     *   **Drivers:** `sx126x_driver`, `bq25798`, `ds3231`, `mcp23017`, `bme280`, `veml7700`, `ads1115`, `gps_uart`.
     *   **System:** `i2c_handler` (Bus locking), `app_devices` (Shared handles), `app_nvs`, `app_littlefs`.
@@ -57,3 +59,4 @@ The project follows the ESP-IDF component-based structure.
 *   **Full Mesh Routing:** The routing logic (A* using distance and SNR as H-costs) and dynamic pathfinding
 *   **Install Flow:** The "Mesh INSTALL" sequence (GPS sync -> Broadcast -> ACK -> Persist); first-time setup.
 *   **Production Payload:** Finalizing the sensor data payload structure for the mesh.
+*   **Switch to LR-FHSS:** Write a parser for the LR-FHSS packets.
